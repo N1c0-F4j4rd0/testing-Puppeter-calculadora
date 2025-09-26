@@ -1,0 +1,28 @@
+{
+  "name": "pruebas-calculadora-puppeteer",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "mocha tests/**/*.test.js --timeout 60000",
+    "test:report": "mocha tests/**/*.test.js --reporter mochawesome --timeout 60000",
+    "clean:screenshots": "node scripts/clean.js",
+    "start": "node main.js",
+    "prestart": "npm run clean:screenshots",
+    "pretest": "npm run clean:screenshots"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "puppeteer": "^24.22.0",
+    "fs": "0.0.1-security",
+    "path": "^0.12.7"
+  },
+  "devDependencies": {
+    "chai": "^6.0.1",
+    "mocha": "^11.7.2",
+    "mochawesome": "^7.1.4"
+  }
+}

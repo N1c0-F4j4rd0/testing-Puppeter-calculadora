@@ -1,0 +1,367 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 10,
+    "passes": 0,
+    "pending": 0,
+    "failures": 10,
+    "start": "2025-09-20T15:55:05.296Z",
+    "end": "2025-09-20T15:55:32.920Z",
+    "duration": 27624,
+    "testsRegistered": 10,
+    "passPercent": 0,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "de238cd5-7b97-4753-80f1-f4517911d89e",
+      "title": "",
+      "fullFile": "C:\\Users\\salas\\Documents\\pruebas-calculadora-puppeteer\\tests\\calculadora.test.js",
+      "file": "\\tests\\calculadora.test.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "bbf6b393-dfdb-47aa-9c5e-d7030b209b46",
+          "title": "Pruebas de la Calculadora Básica",
+          "fullFile": "C:\\Users\\salas\\Documents\\pruebas-calculadora-puppeteer\\tests\\calculadora.test.js",
+          "file": "\\tests\\calculadora.test.js",
+          "beforeHooks": [
+            {
+              "title": "\"before all\" hook in \"Pruebas de la Calculadora Básica\"",
+              "fullTitle": "Pruebas de la Calculadora Básica \"before all\" hook in \"Pruebas de la Calculadora Básica\"",
+              "timedOut": false,
+              "duration": 1604,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "browser = await puppeteer.launch({\n    headless: false, // Cambiar a true para ejecución sin UI\n    slowMo: 50, // Ralentizar las acciones para mejor visualización\n    defaultViewport: null,\n    args: ['--start-maximized']\n});\npage = await browser.newPage();\nawait page.goto('https://testsheepnz.github.io/BasicCalculator.html');",
+              "err": {},
+              "uuid": "a99d284c-01c9-42e3-a75a-c420ccc9f208",
+              "parentUUID": "bbf6b393-dfdb-47aa-9c5e-d7030b209b46",
+              "isHook": true,
+              "skipped": false
+            },
+            {
+              "title": "\"before each\" hook in \"Pruebas de la Calculadora Básica\"",
+              "fullTitle": "Pruebas de la Calculadora Básica \"before each\" hook in \"Pruebas de la Calculadora Básica\"",
+              "timedOut": false,
+              "duration": 65,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "// Limpiar campos antes de cada prueba\nawait page.evaluate(() => {\n    document.getElementById('number1Field').value = '';\n    document.getElementById('number2Field').value = '';\n    document.getElementById('numberAnswerField').value = '';\n});",
+              "err": {},
+              "uuid": "93a42b35-0d22-4ef2-951e-20ef6dfa9a0a",
+              "parentUUID": "bbf6b393-dfdb-47aa-9c5e-d7030b209b46",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "afterHooks": [
+            {
+              "title": "\"after all\" hook in \"Pruebas de la Calculadora Básica\"",
+              "fullTitle": "Pruebas de la Calculadora Básica \"after all\" hook in \"Pruebas de la Calculadora Básica\"",
+              "timedOut": false,
+              "duration": 333,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await browser.close();",
+              "err": {},
+              "uuid": "bfb779bd-6843-4c8d-a0d5-9e7c4bb66696",
+              "parentUUID": "bbf6b393-dfdb-47aa-9c5e-d7030b209b46",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "tests": [
+            {
+              "title": "debería sumar correctamente dos números positivos",
+              "fullTitle": "Pruebas de la Calculadora Básica debería sumar correctamente dos números positivos",
+              "timedOut": false,
+              "duration": 2969,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "await page.type('#number1Field', '10');\nawait page.type('#number2Field', '5');\nawait page.select('#selectOperationDropdown', '0'); // Add\nawait page.click('#calculateButton');\n\nawait page.waitForTimeout(1000);\n\nconst result = await page.$eval('#numberAnswerField', el => el.value);\nexpect(result).to.equal('15');",
+              "err": {
+                "message": "TypeError: page.waitForTimeout is not a function",
+                "estack": "TypeError: page.waitForTimeout is not a function\n    at Context.<anonymous> (tests\\calculadora.test.js:39:20)",
+                "diff": null
+              },
+              "uuid": "55158bbb-c719-4a8f-9c9f-7e3d0418bf37",
+              "parentUUID": "bbf6b393-dfdb-47aa-9c5e-d7030b209b46",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "debería restar correctamente dos números",
+              "fullTitle": "Pruebas de la Calculadora Básica debería restar correctamente dos números",
+              "timedOut": false,
+              "duration": 2567,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "await page.type('#number1Field', '20');\nawait page.type('#number2Field', '7');\nawait page.select('#selectOperationDropdown', '1'); // Subtract\nawait page.click('#calculateButton');\n\nawait page.waitForTimeout(1000);\n\nconst result = await page.$eval('#numberAnswerField', el => el.value);\nexpect(result).to.equal('13');",
+              "err": {
+                "message": "TypeError: page.waitForTimeout is not a function",
+                "estack": "TypeError: page.waitForTimeout is not a function\n    at Context.<anonymous> (tests\\calculadora.test.js:52:20)",
+                "diff": null
+              },
+              "uuid": "53557266-addf-439c-be53-03a856e81fe9",
+              "parentUUID": "bbf6b393-dfdb-47aa-9c5e-d7030b209b46",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "debería multiplicar correctamente dos números",
+              "fullTitle": "Pruebas de la Calculadora Básica debería multiplicar correctamente dos números",
+              "timedOut": false,
+              "duration": 2433,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "await page.type('#number1Field', '6');\nawait page.type('#number2Field', '7');\nawait page.select('#selectOperationDropdown', '2'); // Multiply\nawait page.click('#calculateButton');\n\nawait page.waitForTimeout(1000);\n\nconst result = await page.$eval('#numberAnswerField', el => el.value);\nexpect(result).to.equal('42');",
+              "err": {
+                "message": "TypeError: page.waitForTimeout is not a function",
+                "estack": "TypeError: page.waitForTimeout is not a function\n    at Context.<anonymous> (tests\\calculadora.test.js:65:20)",
+                "diff": null
+              },
+              "uuid": "02a51017-a171-47a5-8521-be96081e8c28",
+              "parentUUID": "bbf6b393-dfdb-47aa-9c5e-d7030b209b46",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "debería dividir correctamente dos números",
+              "fullTitle": "Pruebas de la Calculadora Básica debería dividir correctamente dos números",
+              "timedOut": false,
+              "duration": 2533,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "await page.type('#number1Field', '15');\nawait page.type('#number2Field', '3');\nawait page.select('#selectOperationDropdown', '3'); // Divide\nawait page.click('#calculateButton');\n\nawait page.waitForTimeout(1000);\n\nconst result = await page.$eval('#numberAnswerField', el => el.value);\nexpect(result).to.equal('5');",
+              "err": {
+                "message": "TypeError: page.waitForTimeout is not a function",
+                "estack": "TypeError: page.waitForTimeout is not a function\n    at Context.<anonymous> (tests\\calculadora.test.js:78:20)",
+                "diff": null
+              },
+              "uuid": "97c04914-63fa-43ba-8d39-9ea9bacb56cd",
+              "parentUUID": "bbf6b393-dfdb-47aa-9c5e-d7030b209b46",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "debería manejar correctamente la división por cero",
+              "fullTitle": "Pruebas de la Calculadora Básica debería manejar correctamente la división por cero",
+              "timedOut": false,
+              "duration": 2518,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "await page.type('#number1Field', '10');\nawait page.type('#number2Field', '0');\nawait page.select('#selectOperationDropdown', '3'); // Divide\nawait page.click('#calculateButton');\n\nawait page.waitForTimeout(1000);\n\nconst result = await page.$eval('#numberAnswerField', el => el.value);\nexpect(result).to.equal('0'); // O el mensaje de error que devuelva la aplicación",
+              "err": {
+                "message": "TypeError: page.waitForTimeout is not a function",
+                "estack": "TypeError: page.waitForTimeout is not a function\n    at Context.<anonymous> (tests\\calculadora.test.js:91:20)",
+                "diff": null
+              },
+              "uuid": "4d1c4001-5d3c-4b80-82dc-36a0db888f83",
+              "parentUUID": "bbf6b393-dfdb-47aa-9c5e-d7030b209b46",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "debería concatenar correctamente dos cadenas",
+              "fullTitle": "Pruebas de la Calculadora Básica debería concatenar correctamente dos cadenas",
+              "timedOut": false,
+              "duration": 3299,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "await page.type('#number1Field', 'Hola');\nawait page.type('#number2Field', 'Mundo');\nawait page.select('#selectOperationDropdown', '4'); // Concatenate\nawait page.click('#calculateButton');\n\nawait page.waitForTimeout(1000);\n\nconst result = await page.$eval('#numberAnswerField', el => el.value);\nexpect(result).to.equal('HolaMundo');",
+              "err": {
+                "message": "TypeError: page.waitForTimeout is not a function",
+                "estack": "TypeError: page.waitForTimeout is not a function\n    at Context.<anonymous> (tests\\calculadora.test.js:104:20)",
+                "diff": null
+              },
+              "uuid": "4e60e247-6ccc-4d67-8ec0-a9fff8086de6",
+              "parentUUID": "bbf6b393-dfdb-47aa-9c5e-d7030b209b46",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "debería manejar campos vacíos correctamente",
+              "fullTitle": "Pruebas de la Calculadora Básica debería manejar campos vacíos correctamente",
+              "timedOut": false,
+              "duration": 1272,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "await page.select('#selectOperationDropdown', '0'); // Add\nawait page.click('#calculateButton');\n\nawait page.waitForTimeout(1000);\n\n// Verificar si muestra mensaje de error o valor por defecto\nconst result = await page.$eval('#numberAnswerField', el => el.value);\nconsole.log('Resultado con campos vacíos:', result);",
+              "err": {
+                "message": "TypeError: page.waitForTimeout is not a function",
+                "estack": "TypeError: page.waitForTimeout is not a function\n    at Context.<anonymous> (tests\\calculadora.test.js:115:20)",
+                "diff": null
+              },
+              "uuid": "266138ca-28c0-4fb1-ac3d-ce8848049cca",
+              "parentUUID": "bbf6b393-dfdb-47aa-9c5e-d7030b209b46",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "debería manejar correctamente números decimales",
+              "fullTitle": "Pruebas de la Calculadora Básica debería manejar correctamente números decimales",
+              "timedOut": false,
+              "duration": 2950,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "await page.type('#number1Field', '3.5');\nawait page.type('#number2Field', '2.1');\nawait page.select('#selectOperationDropdown', '0'); // Add\nawait page.click('#calculateButton');\n\nawait page.waitForTimeout(1000);\n\nconst result = await page.$eval('#numberAnswerField', el => el.value);\nexpect(parseFloat(result)).to.be.closeTo(5.6, 0.1);",
+              "err": {
+                "message": "TypeError: page.waitForTimeout is not a function",
+                "estack": "TypeError: page.waitForTimeout is not a function\n    at Context.<anonymous> (tests\\calculadora.test.js:129:20)",
+                "diff": null
+              },
+              "uuid": "2de10483-f5cb-46e3-a48d-132a17c30c41",
+              "parentUUID": "bbf6b393-dfdb-47aa-9c5e-d7030b209b46",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "debería manejar correctamente números negativos",
+              "fullTitle": "Pruebas de la Calculadora Básica debería manejar correctamente números negativos",
+              "timedOut": false,
+              "duration": 2501,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "await page.type('#number1Field', '-8');\nawait page.type('#number2Field', '3');\nawait page.select('#selectOperationDropdown', '0'); // Add\nawait page.click('#calculateButton');\n\nawait page.waitForTimeout(1000);\n\nconst result = await page.$eval('#numberAnswerField', el => el.value);\nexpect(result).to.equal('-5');",
+              "err": {
+                "message": "TypeError: page.waitForTimeout is not a function",
+                "estack": "TypeError: page.waitForTimeout is not a function\n    at Context.<anonymous> (tests\\calculadora.test.js:142:20)",
+                "diff": null
+              },
+              "uuid": "e01c383c-110d-41b3-a95a-11ef1f3a59b6",
+              "parentUUID": "bbf6b393-dfdb-47aa-9c5e-d7030b209b46",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "debería limpiar los campos correctamente",
+              "fullTitle": "Pruebas de la Calculadora Básica debería limpiar los campos correctamente",
+              "timedOut": false,
+              "duration": 1985,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "await page.type('#number1Field', '10');\nawait page.type('#number2Field', '5');\nawait page.click('#clearButton');\n\nawait page.waitForTimeout(1000);\n\nconst num1 = await page.$eval('#number1Field', el => el.value);\nconst num2 = await page.$eval('#number2Field', el => el.value);\nconst result = await page.$eval('#numberAnswerField', el => el.value);\n\nexpect(num1).to.equal('');\nexpect(num2).to.equal('');\nexpect(result).to.equal('');",
+              "err": {
+                "message": "TypeError: page.waitForTimeout is not a function",
+                "estack": "TypeError: page.waitForTimeout is not a function\n    at Context.<anonymous> (tests\\calculadora.test.js:154:20)",
+                "diff": null
+              },
+              "uuid": "ae69033b-fb98-4b17-8a1c-01c0ec595dad",
+              "parentUUID": "bbf6b393-dfdb-47aa-9c5e-d7030b209b46",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [],
+          "failures": [
+            "55158bbb-c719-4a8f-9c9f-7e3d0418bf37",
+            "53557266-addf-439c-be53-03a856e81fe9",
+            "02a51017-a171-47a5-8521-be96081e8c28",
+            "97c04914-63fa-43ba-8d39-9ea9bacb56cd",
+            "4d1c4001-5d3c-4b80-82dc-36a0db888f83",
+            "4e60e247-6ccc-4d67-8ec0-a9fff8086de6",
+            "266138ca-28c0-4fb1-ac3d-ce8848049cca",
+            "2de10483-f5cb-46e3-a48d-132a17c30c41",
+            "e01c383c-110d-41b3-a95a-11ef1f3a59b6",
+            "ae69033b-fb98-4b17-8a1c-01c0ec595dad"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 25027,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 30000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 30000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "11.7.2"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": null,
+      "version": "6.3.0"
+    }
+  }
+}
